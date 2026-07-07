@@ -1,0 +1,15 @@
+/node_modules
+/.next
+/out
+/build
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Raw source uploads — already converted into optimized assets under public/images/
+/Photos-3-001/
+Photos-3-001.zip
+*.avif
+041e961d1733368680877d209232b123.jpg
+ChatGPT\ Image*.png

@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — dark cinematic theme (Rideradian-inspired format)  */
+/*  Token names are kept stable so components stay consistent.         */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: #f6f3ec;    /* warm cream — neutral wash over the peacock backdrop */
+  --color-foreground: #1a1712;    /* near-black warm ink */
+  --color-primary: #d65a1e;       /* saffron — primary action / CTA */
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #a85a12;     /* deep amber (heading accents) */
+  --color-gold: #b7791a;          /* amber-gold accent (eyebrows / counters) */
+  --color-muted: #6e655a;         /* muted warm brown-grey */
+  --color-card: #ffffff;          /* raised surface */
+  --color-border: #e6ddce;        /* hairline borders */
+  --color-cream-100: #efe9dc;     /* soft cream surface (alt sections) */
+  --color-cream-200: #e8e0d0;
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-label: var(--font-space), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+  }
+  body {
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Peacock feather & fabric photo as the full site background — a wash
+       of the page tone sits over it so every section stays readable, while
+       a slow zoom keeps the backdrop alive (reduced-motion freezes it). */
+    background-color: var(--color-background);
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--color-background) 82%, transparent),
+        color-mix(in srgb, var(--color-background) 82%, transparent)
+      ),
+      url("/images/peacock-bg.jpg");
+    background-size: 100% 100%, 115% 115%;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    animation: bg-zoom 22s ease-in-out infinite;
+  }
+  @keyframes bg-zoom {
+    0% { background-size: 100% 100%, 112% 112%; }
+    50% { background-size: 100% 100%, 124% 124%; }
+    100% { background-size: 100% 100%, 112% 112%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; background-size: 100% 100%, 116% 116%; }
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: #0e1110;
+  }
+}
+
+/* ---- Cinematic helpers ------------------------------------------- */
+
+/* Uppercase small-caps label used beside chapter headings */
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Editorial chapter numeral (oversized, ghosted serif) */
+.chapter-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+
+/* Editorial drop cap for opening paragraphs */
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 500;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.12em;
+  color: var(--color-secondary);
+}
+
+/* Reading progress bar (top of viewport) */
+#fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-primary));
+  transition: width 80ms linear;
+}
+
+/* Light scrim: lightens the left + bottom so dark text stays readable
+   over the photo, while the image itself stays bright (no black wash). */
+.scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 243, 236, 0.94) 0%,
+      rgba(246, 243, 236, 0.62) 42%,
+      rgba(246, 243, 236, 0.12) 74%,
+      rgba(246, 243, 236, 0) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(246, 243, 236, 0.85) 0%,
+      rgba(246, 243, 236, 0.2) 30%,
+      rgba(246, 243, 236, 0) 55%
+    );
+}
+
+/* ---- Scroll-reveal animation (driven by ScrollFX + IntersectionObserver) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal-x] {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal-x].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow Ken-Burns zoom for the hero background image */
+@keyframes kenburns {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.16); }
+}
+.kenburns {
+  animation: kenburns 18s ease-out forwards;
+}
+
+/* Marquee for the feature ticker */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+/* Horizontal scroll reel (meech-style tilted, scroll-driven strip) */
+.reel-track {
+  display: flex;
+  gap: 1.5rem;
+  will-change: transform;
+  transform: translate3d(var(--rx, 0), 0, 0);
+}
+.reel-tilt {
+  transform: rotate(-3deg);
+  transform-origin: center;
+}
+.reel-card {
+  flex: 0 0 auto;
+  position: relative;
+}
+.reel-scroll { overflow-x: auto; }
+
+/* Bouncing scroll cue */
+@keyframes scrollcue {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+.scroll-cue { animation: scrollcue 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal-x] { opacity: 1; transform: none; transition: none; }
+  .kenburns, .marquee-track, .scroll-cue { animation: none; }
+}
