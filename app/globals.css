@@ -39,12 +39,14 @@
        of the page tone sits over it so every section stays readable, while
        a slow zoom keeps the backdrop alive (reduced-motion freezes it). */
     background-color: var(--color-background);
+    /* --bg-image is set inline on <body> in layout.tsx so the path can be
+       prefixed with the GitHub Pages base path at build time. */
     background-image:
       linear-gradient(
         color-mix(in srgb, var(--color-background) 82%, transparent),
         color-mix(in srgb, var(--color-background) 82%, transparent)
       ),
-      url("/images/peacock-bg.jpg");
+      var(--bg-image);
     background-size: 100% 100%, 115% 115%;
     background-position: center, center;
     background-repeat: no-repeat, no-repeat;

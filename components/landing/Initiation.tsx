@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Gift, Infinity as InfinityIcon, HandHeart } from "lucide-react";
+import { withBase } from "@/lib/base-path";
 
 const highlights = [
   { icon: Gift, label: "Completely free", desc: "No charge, ever." },
@@ -18,7 +19,7 @@ export function Initiation() {
       <div className="relative overflow-hidden rounded-2xl border border-gold/40 px-6 py-16 text-center sm:px-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/peacock-fabric.jpg"
+          src={withBase("/images/peacock-fabric.jpg")}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"

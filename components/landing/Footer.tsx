@@ -1,12 +1,13 @@
 import { Youtube, Facebook, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { withBase } from "@/lib/base-path";
 
 const explore = [
-  ["About Siddha Yoga", "/#about"],
-  ["Method of Meditation", "/method-of-meditation"],
-  ["Online Initiation", "/online-initiation"],
-  ["Benefits", "/#benefits"],
-  ["World Meditation Day · Bangkok", "/#events"],
-  ["FAQ", "/#faq"],
+  ["About Siddha Yoga", withBase("/#about")],
+  ["Method of Meditation", withBase("/method-of-meditation")],
+  ["Online Initiation", withBase("/online-initiation")],
+  ["Benefits", withBase("/#benefits")],
+  ["World Meditation Day · Bangkok", withBase("/#events")],
+  ["FAQ", withBase("/#faq")],
 ];
 
 const socials = [

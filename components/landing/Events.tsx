@@ -3,11 +3,12 @@
 import { useState, useCallback, useEffect } from "react";
 import { X, ChevronLeft, ChevronRight, MapPin, CalendarDays } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { withBase } from "@/lib/base-path";
 
 const PHOTO_COUNT = 43;
 const photos = Array.from(
   { length: PHOTO_COUNT },
-  (_, i) => `/images/events/bangkok/${String(i + 1).padStart(2, "0")}.jpg`
+  (_, i) => withBase(`/images/events/bangkok/${String(i + 1).padStart(2, "0")}.jpg`)
 );
 
 /**

@@ -4,14 +4,15 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { withBase } from "@/lib/base-path";
 
 const links = [
-  { label: "About", href: "/#about" },
-  { label: "Method", href: "/method-of-meditation" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Dhams", href: "/#dhams" },
-  { label: "Events", href: "/#events" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "About", href: withBase("/#about") },
+  { label: "Method", href: withBase("/method-of-meditation") },
+  { label: "Benefits", href: withBase("/#benefits") },
+  { label: "Dhams", href: withBase("/#dhams") },
+  { label: "Events", href: withBase("/#events") },
+  { label: "FAQ", href: withBase("/#faq") },
 ];
 
 export function Navbar() {
@@ -35,7 +36,7 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-        <a href="/" className="flex items-center gap-2.5">
+        <a href={withBase("/")} className="flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-full border border-gold/50 text-lg text-gold">
             {"ॐ"}
           </span>

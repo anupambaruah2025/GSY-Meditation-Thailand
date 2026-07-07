@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { withBase } from "@/lib/base-path";
 
 const quotes = [
   "I will introduce you to the One who is already inside you.",
@@ -24,7 +25,7 @@ export function Quotes() {
     <section className="relative overflow-hidden border-y border-border">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/peacock-gold.jpg"
+        src={withBase("/images/peacock-gold.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover opacity-70"

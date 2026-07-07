@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { withBase } from "@/lib/base-path";
 
 /**
  * Chapter 01 — The Life of Gurudev.
@@ -22,49 +23,49 @@ const acts: Act[] = [
     year: "1926",
     title: "A village called Palana",
     text: "On 24 November 1926, in a poor farming family of Palana — a small desert village near Bikaner, Rajasthan — a boy named Ramlal was born. His father died when he was barely three; childhood was a quiet struggle for survival.",
-    img: "/images/dham-palana.jpg",
+    img: withBase("/images/dham-palana.jpg"),
     alt: "Palana Dham, the village of Gurudev's birth",
   },
   {
     year: "1944",
     title: "Duty before dreams",
     text: "At eighteen, with his mother to care for, he set aside any hope of college and joined the Indian Railways as a clerk. He married, raised five children, and lived an ordinary working life — faithfully, and without complaint.",
-    img: "/images/statement.jpg",
+    img: withBase("/images/statement.jpg"),
     alt: "Gurudev Shri Ramlal Ji Siyag",
   },
   {
     year: "1968",
     title: "The fear that opened a door",
     text: "In the winter of 1968 an inexplicable dread of death seized him, though no illness could be found. An astrologer friend prescribed an ancient remedy: invoke Goddess Gayatri — one hundred and twenty-five thousand chants over sacred fire. From Navratri onward he rose before dawn, morning and evening, for three unbroken months.",
-    img: "/images/faq.jpg",
+    img: withBase("/images/faq.jpg"),
     alt: "Gurudev in contemplation",
   },
   {
     year: "1969",
     title: "The light within",
     text: "On the morning of 1 January 1969, lying with closed eyes, he found his body filled with a white light brighter than any he knew — and from his navel rose a humming, like bees over a honeycomb: the Gayatri mantra, now chanting itself. What had been willed practice had become ceaseless grace.",
-    img: "/images/kundalini.jpg",
+    img: withBase("/images/kundalini.jpg"),
     alt: "The awakened Kundalini — the light within",
   },
   {
     year: "1984",
     title: "The Master's grace",
     text: "Reading Swami Vivekananda, he understood that no seeker walks far without a Guru. He surrendered to Baba Shri Gangainath Ji Yogi of the Nath lineage, and by his Master's grace attained Krishna Siddhi in 1984 — coming to know the Divine both formless and with form.",
-    img: "/images/dham-jamsar.jpg",
+    img: withBase("/images/dham-jamsar.jpg"),
     alt: "Jamsar Dham — seat of Baba Shri Gangainath Ji Yogi",
   },
   {
     year: "1990",
     title: "The mission begins",
     text: "At his Guru's command he left the Railways early, in 1986, and from 1990 began giving Shaktipat initiation publicly — founding Adhyatma Vigyan Satsang Kendra at Jodhpur on 10 May 1993, so that awakening could reach every home, always free of charge.",
-    img: "/images/mission.jpg",
+    img: withBase("/images/mission.jpg"),
     alt: "The Divine Transformation of the Human Being — Gurudev's mission",
   },
   {
     year: "2017",
     title: "The Guru beyond the body",
     text: "On 5 June 2017 Gurudev left his mortal frame. He had always said the body is not the Guru — a Siddha Guru is beyond it, present in all places and times. Seekers across the world still receive initiation through his voice and image, and the awakening continues.",
-    img: "/images/kundalini-landscape.jpg",
+    img: withBase("/images/kundalini-landscape.jpg"),
     alt: "Kundalini Landscape — Gurudev Shri Ramlal Ji Siyag, the Divine Initiator",
   },
 ];

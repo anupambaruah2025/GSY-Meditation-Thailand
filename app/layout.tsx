@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
 import { ScrollFX } from "@/components/ScrollFX";
 import { ChapterNav } from "@/components/ChapterNav";
+import { withBase } from "@/lib/base-path";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,10 +26,11 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const SITE_URL = "https://gurusiyag-siddhayoga.org"; // update on deploy
+const SITE_ORIGIN = "https://anupambaruah2025.github.io";
+const SITE_URL = `${SITE_ORIGIN}${withBase("")}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default:
       "Guru Siyag Siddha Yoga — Meditation, Shaktipat & Kundalini Awakening",
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     "free online initiation",
   ],
   authors: [{ name: "Guru Siyag Siddha Yoga" }],
-  alternates: { canonical: "/" },
+  alternates: { canonical: withBase("/") },
   openGraph: {
     title: "Guru Siyag Siddha Yoga — Awaken the Divine Energy Within",
     description:
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     locale: "en",
     images: [
       {
-        url: "/images/kundalini-landscape.jpg",
+        url: withBase("/images/kundalini-landscape.jpg"),
         width: 1536,
         height: 1024,
         alt: "Kundalini Landscape — Gurudev Shri Ramlal Ji Siyag, the Divine Initiator",
@@ -71,7 +73,7 @@ export const metadata: Metadata = {
     title: "Guru Siyag Siddha Yoga",
     description:
       "Awaken the Kundalini through Shaktipat. Healing, freedom and spiritual evolution — free for all.",
-    images: ["/images/kundalini-landscape.jpg"],
+    images: [withBase("/images/kundalini-landscape.jpg")],
   },
   robots: {
     index: true,
@@ -145,7 +147,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${playfair.variable} ${spaceGrotesk.variable}`}
     >
-      <body>
+      <body
+        style={
+          {
+            "--bg-image": `url(${withBase("/images/peacock-bg.jpg")})`,
+          } as React.CSSProperties
+        }
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
